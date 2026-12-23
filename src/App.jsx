@@ -2,11 +2,10 @@ import { useState } from "react";
 import Boxes from "./components/Boxes";
 
 export default function App() {
-  const [savedays, setSaveDays] = useState([]);
+  const [saveDays, setSaveDays] = useState([]);
 
   function handleDays(day) {
-    setSaveDays((prevDays) => [...prevDays, day])
-    console.log('clicked')
+    setSaveDays((prevDays) => [...prevDays, day]);
   }
   return (
     <main className="max-w-2xl mx-auto px-4">
@@ -29,7 +28,7 @@ export default function App() {
           Undo last
         </button>
       </div>
-      <Boxes handleDays={handleDays}/>
+      <Boxes handleDays={handleDays} saveDays={saveDays} />
     </main>
   );
 }
