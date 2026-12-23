@@ -9,7 +9,9 @@ export default function App() {
     setSaveDays((prevDays) => [...prevDays, day]);
   }
 
+  const undo = () => setSaveDays((prev) => prev.slice(0, -1));
   const savedTk = saveDays.reduce((acc, num) => acc + num, 0);
+
   return (
     <main className="max-w-2xl mx-auto px-4">
       <header className="mt-10 bg-primary p-5 text-white rounded-xl">
@@ -29,8 +31,9 @@ export default function App() {
           Tap a day to save that amount
         </p>
         <button
-          className="text-primary border border-mint text-[10px] md:text-sm px-1 md:p-2 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-disable"
+          className="text-primary border border-mint text-xs px-3 py-2 md:text-sm md:p-2 rounded-xl cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:bg-disable"
           disabled={saveDays.length === 0}
+          onClick={undo}
         >
           Undo last
         </button>
