@@ -1,5 +1,14 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap");
 @import "tailwindcss";
 
 body {
-    background-color: #F5F7F6;
+  background-color: #f5f7f6;
+  font-family: "Inter", sans-serif;
+}
+
+@theme {
+    --color-primary: #10372B;
+    --color-mint: #A7D7C5;
+    --color-secondary: #4B5A55;
+
 }
