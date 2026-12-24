@@ -12,9 +12,7 @@ export default function App() {
     localStorage.setItem("save365", JSON.stringify(saveDays));
   }, [saveDays]);
 
-  function handleDays(day) {
-    setSaveDays((prevDays) => [...prevDays, day]);
-  }
+  const handleDays = (day) => setSaveDays((prevDays) => [...prevDays, day])
 
   const undo = () => setSaveDays((prev) => prev.slice(0, -1));
   const savedTk = saveDays.reduce((acc, num) => acc + num, 0);
