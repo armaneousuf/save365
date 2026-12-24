@@ -19,6 +19,7 @@ export default function App() {
   const undo = () => setSaveDays((prev) => prev.slice(0, -1));
   const savedTk = saveDays.reduce((acc, num) => acc + num, 0);
 
+  const progress = (savedTk / totalTk) * 100;
   return (
     <main className="max-w-2xl mx-auto px-4">
       <header className="mt-10 bg-primary p-5 text-white rounded-xl">
@@ -28,6 +29,12 @@ export default function App() {
         <h1 className="text-4xl md:text-5xl">
           Tk <span>{savedTk.toLocaleString()}</span> saved
         </h1>
+        <div className="w-full h-2 rounded-full bg-white/20 overflow-hidden mt-4">
+          <div
+            className="h-full rounded-full bg-emerald-400 transition-all duration-300"
+            style={{ width: `${progress}%` }}
+          ></div>
+        </div>
         <p className="mt-1 text-xs md:text-[15px] text-mint">
           <span>{saveDays.length}</span> of 365 days • Tk{" "}
           <span>{(totalTk - savedTk).toLocaleString()}</span> remaining
