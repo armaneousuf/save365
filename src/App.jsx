@@ -1,9 +1,16 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Boxes from "./components/Boxes";
 
 const totalTk = 66795;
+function loadFromLS() {
+  const getItem = localStorage.getItem("save365");
+  return getItem ? JSON.parse(getItem) : [];
+}
 export default function App() {
-  const [saveDays, setSaveDays] = useState([]);
+  const [saveDays, setSaveDays] = useState(loadFromLS);
+  useEffect(() => {
+    localStorage.setItem("save365", JSON.stringify(saveDays));
+  }, [saveDays]);
 
   function handleDays(day) {
     setSaveDays((prevDays) => [...prevDays, day]);
